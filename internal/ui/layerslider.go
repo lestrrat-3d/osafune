@@ -44,6 +44,15 @@ type LayerRangeSlider struct {
 	drag      activeThumb
 }
 
+// WriteStateKey makes guigui repaint the slider when the range or the
+// selection is changed from outside an input handler.
+func (s *LayerRangeSlider) WriteStateKey(_ *guigui.Context, w *guigui.StateKeyWriter) {
+	w.WriteInt(s.rangeLo)
+	w.WriteInt(s.rangeHi)
+	w.WriteInt(s.lower)
+	w.WriteInt(s.upper)
+}
+
 // SetRange sets the available layer interval. If the new interval no
 // longer contains the current selection, the selection is clamped to
 // the full new range — typical when a fresh slice produces a different
