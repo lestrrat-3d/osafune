@@ -59,7 +59,9 @@ type objectPaneBody struct {
 func (b *objectPaneBody) Build(context *guigui.Context, adder *guigui.ChildAdder) error {
 	adder.AddWidget(&b.header)
 	b.header.SetValue("Objects")
-	b.header.SetBold(true)
+	var headerStyle basicwidget.TextStyle
+	headerStyle.SetBold(true)
+	b.header.SetBaseStyle(&headerStyle)
 
 	n := 0
 	if b.scene != nil {

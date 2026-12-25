@@ -304,7 +304,7 @@ func (r *Root) queueLoad(path string) {
 	r.pendingMu.Lock()
 	r.pendingPath = path
 	r.pendingMu.Unlock()
-	guigui.RequestRebuild(r)
+	guigui.RequestRebuild()
 }
 
 func (r *Root) flushPending() {
@@ -433,14 +433,14 @@ func (r *Root) runSlice() {
 		if err := proj.AutoArrange(0); err != nil {
 			slog.Error("arrange plate", "err", err)
 			r.sliceCh <- sliceResult{scene: scene}
-			guigui.RequestRebuild(r)
+			guigui.RequestRebuild()
 			return
 		}
 		resolved, err := plate.Resolve()
 		if err != nil {
 			slog.Error("plate profiles", "err", err)
 			r.sliceCh <- sliceResult{scene: scene}
-			guigui.RequestRebuild(r)
+			guigui.RequestRebuild()
 			return
 		}
 		m := proj.PlateMesh(0)
@@ -448,7 +448,7 @@ func (r *Root) runSlice() {
 		// Buffered, 1-slot, and slicing gate prevents concurrent
 		// senders — this send is non-blocking in practice.
 		r.sliceCh <- sliceResult{scene: scene, project: proj, layers: layers}
-		guigui.RequestRebuild(r)
+		guigui.RequestRebuild()
 	}()
 }
 
@@ -499,7 +499,7 @@ func (r *Root) drainSliceResult() {
 		// layers, mesh mode). Request another Build so they re-enable on the
 		// next frame; without it they stay dead until some unrelated event
 		// (an orbit/pan) triggers the next rebuild.
-		guigui.RequestRebuild(r)
+		guigui.RequestRebuild()
 	default:
 	}
 }
