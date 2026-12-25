@@ -1,8 +1,6 @@
 module github.com/lestrrat-3d/osafune
 
-go 1.26.1
-
-toolchain go1.26.6
+go 1.26.11
 
 require (
 	github.com/guigui-gui/guigui v0.2.0-alpha
