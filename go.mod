@@ -4,7 +4,7 @@ go 1.26.12
 
 require (
 	github.com/guigui-gui/guigui v0.2.0-alpha
-	github.com/hajimehoshi/ebiten/v2 v2.10.4
+	github.com/hajimehoshi/ebiten/v2 v2.10.7
 	github.com/lestrrat-3d/units v0.0.0-20260905131018-03b7385d1af7
 	github.com/lestrrat-go/3mf v0.0.0-20260904080955-978cc39ea83e
 	github.com/lestrrat-go/polyclip v0.0.0-20260905223339-a5d5bd36ed25
@@ -17,7 +17,7 @@ require (
 	github.com/TheTitanrain/w32 v0.0.0-20180517000239-4f5cfb03fabf // indirect
 	github.com/ebitengine/gomobile v0.0.0-20260820040257-d11f821a26a6 // indirect
 	github.com/ebitengine/hideconsole v1.0.0 // indirect
-	github.com/ebitengine/purego v0.11.0 // indirect
+	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/go-text/typesetting v0.3.5 // indirect
 	github.com/hajimehoshi/iro v0.4.0 // indirect
 	github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade // indirect
